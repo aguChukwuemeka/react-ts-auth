@@ -3,7 +3,8 @@ import React, {createContext, useState} from 'react';
 
 interface User {
     id: string,
-    email: string
+    email: string,
+    // [key: string]: string
 }
 
 interface AuthContextType {
@@ -21,10 +22,18 @@ function AuthProvider({ children }: { children :React.ReactNode }) {
         const res = await fetch("", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({email, password}),
+            body: JSON.stringify({ email, password }),
         });
-
+        console.log('res: ', res);
         const data = await res.json();
+        // const data = {
+        //     user: {
+        //         id: "tef3432q112w2",
+        //         email: "agusmart@gmail.com",
+        //         password: "Test1234"
+        //     }
+        // }
+
         setUser(data.user);
     }
 
